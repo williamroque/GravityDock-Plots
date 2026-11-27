@@ -101,7 +101,9 @@ export class HeatmapDataNode extends RenderNode {
         
         // Render Heatmap cells
         let cellsSvg = '';
+        const progressFn = colLabels.length * rowLabels.length > 2500 ? (globalThis as any).gravityDock?.progress : undefined;
         for (let c = 0; c < colLabels.length; c++) {
+            if (typeof progressFn === 'function') progressFn(c + 1, colLabels.length);
             const px = c * cellW;
             for (let r = 0; r < rowLabels.length; r++) {
                 const py = r * cellH;
