@@ -65,11 +65,14 @@ export function createDomainMetadata(xMin: number, xMax: number, yMin: number, y
 }
 
 export const chartLabelProperties: PropertyDefinition[] = [
-    { name: "xLabel", label: "X Axis Label", type: "string", defaultValue: "" },
-    { name: "yLabel", label: "Y Axis Label", type: "string", defaultValue: "" },
-    { name: "showLabels", label: "Show Labels", type: "boolean", defaultValue: false },
-    { name: "labelColor", label: "Label Color", type: "style", styleType: "color", category: "style", defaultValue: "theme:com.gravitydock.plots.plotAxisColor" },
-    { name: "labelFontSize", label: "Label Font Size", type: "style", styleType: "size", category: "style", defaultValue: "theme:com.gravitydock.plots.plotFontSize" }
+    { name: 'xLabel', label: 'X Axis Label', type: 'string', defaultValue: '' },
+    { name: 'yLabel', label: 'Y Axis Label', type: 'string', defaultValue: '' },
+    { name: 'labelColor', label: 'Label Color', type: 'style', styleType: 'color', category: 'style', defaultValue: 'theme:com.gravitydock.plots.plotAxisColor' },
+    { name: 'labelFontSize', label: 'Label Font Size', type: 'style', styleType: 'size', category: 'style', defaultValue: 'theme:com.gravitydock.plots.plotFontSize' }
+];
+
+export const chartDataLabelProperties: PropertyDefinition[] = [
+    { name: 'showLabels', label: 'Show Data Labels', type: 'boolean', defaultValue: false }
 ];
 
 export const chartLegendProperties: PropertyDefinition[] = [

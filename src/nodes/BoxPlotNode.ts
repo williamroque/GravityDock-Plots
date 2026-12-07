@@ -133,10 +133,12 @@ export class BoxPlotNode extends RenderNode {
                 axisThickness: properties['plotAxisThickness'] || 1,
                 fontFamily: properties['plotFontFamily'],
                 fontSize: properties['plotFontSize'],
-                showGrid: false
-            ,
+                showGrid: false,
                 thousandsSeparator: properties['thousandsSeparator'],
-                label: properties['xLabel']});
+                label: properties['xLabel'],
+                labelFontSize: properties['labelFontSize'],
+                marginBottom: frame.margin.bottom
+            });
         }
         
         if (properties['showYMajorTicks']) {
@@ -158,7 +160,9 @@ export class BoxPlotNode extends RenderNode {
                 gridThickness: properties['plotGridThickness'],
                 showGrid: properties['showGrid'],
                 thousandsSeparator: properties['thousandsSeparator'],
-                label: properties['yLabel']
+                label: properties['yLabel'],
+                labelFontSize: properties['labelFontSize'],
+                marginLeft: frame.margin.left
             });
         }
         

@@ -1,7 +1,7 @@
 import { plotStateCache } from '../stateCache';
 import { RenderNode } from '@gravitydock/types';
 import { PlotCategory } from '../categories';
-import { chartStyleProperties, chartAxisProperties, chartLabelProperties, chartLegendProperties, getColumnData, createDomainMetadata  } from '../helpers';
+import { chartStyleProperties, chartAxisProperties, chartLabelProperties, chartDataLabelProperties, chartLegendProperties, getColumnData, createDomainMetadata  } from '../helpers';
 import { linearScale, categoricalScale, computeNiceDomain, getTickValues, getAutoTickSpacing } from '../svg/scales';
 import { createChartFrame, closeChartFrame } from '../svg/frame';
 import { renderXAxis, renderYAxis } from '../svg/axes';
@@ -44,6 +44,7 @@ export class BarChartNode extends RenderNode {
         ...chartStyleProperties,
         ...chartAxisProperties,
         ...chartLabelProperties,
+        ...chartDataLabelProperties,
         ...chartLegendProperties
     ];
 
@@ -165,7 +166,9 @@ export class BarChartNode extends RenderNode {
                 fontSize: properties['plotFontSize'],
                 showGrid: false, // Typically don't need vertical grids on bar charts
                 thousandsSeparator: properties['thousandsSeparator'],
-                label: properties['xLabel']
+                label: properties['xLabel'],
+                labelFontSize: properties['labelFontSize'],
+                marginBottom: frame.margin.bottom
             });
         }
         
@@ -188,7 +191,9 @@ export class BarChartNode extends RenderNode {
                 gridThickness: properties['plotGridThickness'],
                 showGrid: properties['showGrid'],
                 thousandsSeparator: properties['thousandsSeparator'],
-                label: properties['yLabel']
+                label: properties['yLabel'],
+                labelFontSize: properties['labelFontSize'],
+                marginLeft: frame.margin.left
             });
         }
         

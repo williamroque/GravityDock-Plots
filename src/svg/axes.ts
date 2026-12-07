@@ -14,12 +14,15 @@ export interface AxisConfig {
     thousandsSeparator?: string;
     label?: string;
     labelFontSize?: number;
+    marginBottom?: number;
+    marginLeft?: number;
 }
 
 import { renderLabel } from './latex';
 
 export function renderXAxis(config: AxisConfig): string {
-    const safeFont = (config.fontFamily || 'sans-serif').replace(/["'&quot;]/g, '').trim();
+    const rawFont = (config.fontFamily && !String(config.fontFamily).startsWith('theme:')) ? String(config.fontFamily) : 'sans-serif';
+    const safeFont = rawFont.replace(/&quot;|["']/g, '').trim() || 'sans-serif';
     const axisColor = (config.axisColor && !config.axisColor.startsWith('theme:')) ? config.axisColor : '#666666';
     const axisThickness = (!isNaN(Number(config.axisThickness)) && Number(config.axisThickness) > 0) ? Number(config.axisThickness) : 1;
     const fontSize = (!isNaN(Number(config.fontSize)) && Number(config.fontSize) > 0) ? Number(config.fontSize) : 11;
@@ -47,16 +50,23 @@ export function renderXAxis(config: AxisConfig): string {
         svg += renderLabel(labelStr, xPos, 10, {
             color: config.axisColor,
             fontFamily: safeFont,
-            fontSize: config.fontSize,
+            fontSize: fontSize,
             align: 'middle',
             baseline: 'hanging'
         });
     });
     
-    // Axis Label
     if (config.label) {
-        const labelFontSize = config.labelFontSize || config.fontSize;
-        const labelY = 10 + config.fontSize * 1.5 + 5;
+        const labelFontSize = (!isNaN(Number(config.labelFontSize)) && Number(config.labelFontSize) > 0) ? Number(config.labelFontSize) : fontSize;
+        const xLines = String(config.label).split('\n').length;
+        const labelHeight = labelFontSize * (1.2 * (xLines - 1) + 1.25);
+        let labelY = 10 + fontSize * 1.5 + 5;
+        if (config.marginBottom !== undefined && config.marginBottom > 0) {
+            const maxLabelY = config.marginBottom - labelHeight - 4;
+            if (labelY > maxLabelY) {
+                labelY = Math.max(10 + fontSize * 1.1 + 2, maxLabelY);
+            }
+        }
         svg += renderLabel(config.label, config.innerW / 2, labelY, {
             color: config.axisColor,
             fontFamily: safeFont,
@@ -71,7 +81,8 @@ export function renderXAxis(config: AxisConfig): string {
 }
 
 export function renderYAxis(config: AxisConfig): string {
-    const safeFont = (config.fontFamily || 'sans-serif').replace(/["'&quot;]/g, '').trim();
+    const rawFont = (config.fontFamily && !String(config.fontFamily).startsWith('theme:')) ? String(config.fontFamily) : 'sans-serif';
+    const safeFont = rawFont.replace(/&quot;|["']/g, '').trim() || 'sans-serif';
     const axisColor = (config.axisColor && !config.axisColor.startsWith('theme:')) ? config.axisColor : '#666666';
     const axisThickness = (!isNaN(Number(config.axisThickness)) && Number(config.axisThickness) > 0) ? Number(config.axisThickness) : 1;
     const fontSize = (!isNaN(Number(config.fontSize)) && Number(config.fontSize) > 0) ? Number(config.fontSize) : 11;
@@ -106,17 +117,24 @@ export function renderYAxis(config: AxisConfig): string {
         svg += renderLabel(labelStr, -10, yPos, {
             color: config.axisColor,
             fontFamily: safeFont,
-            fontSize: config.fontSize,
+            fontSize: fontSize,
             align: 'end',
             baseline: 'middle'
         });
     });
     
-    // Axis Label
     if (config.label) {
-        const labelFontSize = config.labelFontSize || config.fontSize;
-        const tickWidthEst = Math.max(config.fontSize * 1.5, maxTickChars * config.fontSize * 0.6);
-        const xOffset = -10 - tickWidthEst - 15; // 15px padding to be safe
+        const labelFontSize = (!isNaN(Number(config.labelFontSize)) && Number(config.labelFontSize) > 0) ? Number(config.labelFontSize) : fontSize;
+        const tickWidthEst = config.ticks.length > 0 ? Math.max(fontSize * 1.5, maxTickChars * fontSize * 0.6) : 0;
+        let xOffset = -10 - tickWidthEst - 15;
+        if (config.marginLeft !== undefined && config.marginLeft > 0) {
+            const yLines = String(config.label).split('\n').length;
+            const labelHalfExtent = labelFontSize * (0.6 + (yLines - 1) * 0.6);
+            const minXOffset = -(config.marginLeft - labelHalfExtent - 4);
+            if (xOffset < minXOffset) {
+                xOffset = Math.min(-10 - tickWidthEst - 6, minXOffset);
+            }
+        }
         svg += renderLabel(config.label, xOffset, config.innerH / 2, {
             color: config.axisColor,
             fontFamily: safeFont,

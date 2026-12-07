@@ -106,7 +106,9 @@ export class LinePlotNode extends RenderNode {
                 gridThickness: properties['plotGridThickness'],
                 showGrid: properties['showGrid'],
                 thousandsSeparator: properties['thousandsSeparator'],
-                label: properties['xLabel']
+                label: properties['xLabel'],
+                labelFontSize: properties['labelFontSize'],
+                marginBottom: frame.margin.bottom
             });
         }
         
@@ -129,7 +131,9 @@ export class LinePlotNode extends RenderNode {
                 gridThickness: properties['plotGridThickness'],
                 showGrid: properties['showGrid'],
                 thousandsSeparator: properties['thousandsSeparator'],
-                label: properties['yLabel']
+                label: properties['yLabel'],
+                labelFontSize: properties['labelFontSize'],
+                marginLeft: frame.margin.left
             });
         }
         

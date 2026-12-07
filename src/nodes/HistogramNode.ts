@@ -1,7 +1,7 @@
 import { plotStateCache } from '../stateCache';
 import { RenderNode } from '@gravitydock/types';
 import { PlotCategory } from '../categories';
-import { chartStyleProperties, chartAxisProperties, chartLabelProperties, chartLegendProperties, getColumnData, createDomainMetadata  } from '../helpers';
+import { chartStyleProperties, chartAxisProperties, chartLabelProperties, chartDataLabelProperties, chartLegendProperties, getColumnData, createDomainMetadata  } from '../helpers';
 import { linearScale, computeNiceDomain, getTickValues, getAutoTickSpacing } from '../svg/scales';
 import { createChartFrame, closeChartFrame } from '../svg/frame';
 import { renderXAxis, renderYAxis } from '../svg/axes';
@@ -30,6 +30,7 @@ export class HistogramNode extends RenderNode {
         ...chartStyleProperties,
         ...chartAxisProperties,
         ...chartLabelProperties,
+        ...chartDataLabelProperties,
         ...chartLegendProperties
     ];
 
@@ -110,7 +111,9 @@ export class HistogramNode extends RenderNode {
                 axisColor: properties['plotAxisColor'],
                 axisThickness: properties['plotAxisThickness'] || 1,
                 fontFamily: properties['plotFontFamily'],
-                fontSize: properties['plotFontSize']
+                fontSize: properties['plotFontSize'],
+                labelFontSize: properties['labelFontSize'],
+                marginBottom: frame.margin.bottom
             });
         }
         
@@ -133,7 +136,9 @@ export class HistogramNode extends RenderNode {
                 gridThickness: properties['plotGridThickness'],
                 showGrid: properties['showGrid'],
                 thousandsSeparator: properties['thousandsSeparator'],
-                label: properties['yLabel']
+                label: properties['yLabel'],
+                labelFontSize: properties['labelFontSize'],
+                marginLeft: frame.margin.left
             });
         }
         

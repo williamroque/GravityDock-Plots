@@ -31,7 +31,8 @@ export function renderLabel(text: string, x: number, y: number, options: LabelOp
     
     const fontSize = options.fontSize || 12;
     const color = options.color || '#000000';
-    const cleanFont = (options.fontFamily || 'sans-serif').replace(/["'&quot;]/g, '').trim();
+    const rawFont = (options.fontFamily && !String(options.fontFamily).startsWith('theme:')) ? String(options.fontFamily) : 'sans-serif';
+    const cleanFont = rawFont.replace(/&quot;|["']/g, '').trim() || 'sans-serif';
     const align = options.align || 'middle';
     const rotation = options.rotation || 0;
     const baseline = options.baseline || 'auto';
@@ -51,10 +52,6 @@ export function renderLabel(text: string, x: number, y: number, options: LabelOp
         if (align === 'start') textAnchor = 'start';
         if (align === 'end') textAnchor = 'end';
         
-        let dy = '0';
-        if (baseline === 'middle') dy = '0.35em'; 
-        if (baseline === 'hanging') dy = '1em'; 
-        
         let plainText = text.replace(/\\\$/g, '$');
         const lines = plainText.split('\n');
         
@@ -62,7 +59,7 @@ export function renderLabel(text: string, x: number, y: number, options: LabelOp
             // Adjust starting y based on number of lines and baseline if needed
             // For now, tspan will just offset sequentially. If baseline is middle, we might want to shift up.
             const totalLines = lines.length;
-            const shiftY = baseline === 'middle' ? -((totalLines - 1) * 0.6) + 'em' : dy;
+            const shiftY = baseline === 'middle' ? -((totalLines - 1) * 0.6) + 'em' : '0';
             
             let svgText = `<text x="${x}" y="${y}" ${transformStr} fill="${color}" font-family="${cleanFont}" font-size="${fontSize}px" text-anchor="${textAnchor}" dominant-baseline="${baseline === 'auto' ? 'auto' : baseline}">`;
             lines.forEach((line, index) => {
@@ -73,7 +70,7 @@ export function renderLabel(text: string, x: number, y: number, options: LabelOp
             return svgText;
         }
 
-        return `<text x="${x}" y="${y}" ${transformStr} fill="${color}" font-family="${cleanFont}" font-size="${fontSize}px" text-anchor="${textAnchor}" dominant-baseline="${baseline === 'auto' ? 'auto' : baseline}" dy="${dy}">${plainText}</text>`;
+        return `<text x="${x}" y="${y}" ${transformStr} fill="${color}" font-family="${cleanFont}" font-size="${fontSize}px" text-anchor="${textAnchor}" dominant-baseline="${baseline === 'auto' ? 'auto' : baseline}">${plainText}</text>`;
     }
     
     // Convert to a single TeX string
@@ -134,6 +131,6 @@ export function renderLabel(text: string, x: number, y: number, options: LabelOp
     } catch (e) {
         console.error('Error rendering LaTeX:', e);
         let plainText = text.replace(/\\\$/g, '$');
-        return `<text x="${x}" y="${y}" ${transformStr} fill="${color}" font-family="${fontFamily}" font-size="${fontSize}px" text-anchor="middle">${plainText}</text>`;
+        return `<text x="${x}" y="${y}" ${transformStr} fill="${color}" font-family="${cleanFont}" font-size="${fontSize}px" text-anchor="middle">${plainText}</text>`;
     }
 }

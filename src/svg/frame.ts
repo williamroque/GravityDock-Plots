@@ -7,20 +7,63 @@ export interface ChartFrameConfig {
 
 export const defaultMargin = { top: 60, right: 30, bottom: 60, left: 70 };
 
+function parsePositiveNumber(value: any, fallback: number): number {
+    const num = Number(value);
+    return !isNaN(num) && num > 0 ? num : fallback;
+}
+
 export function computeAdaptiveMargins(properties?: Record<string, any>): { top: number, right: number, bottom: number, left: number } {
     if (!properties) return defaultMargin;
-    
-    // Use explicitly defined margins, fallback to defaults if not provided or invalid
-    const top = properties['plotMarginTop'] !== undefined ? Number(properties['plotMarginTop']) : defaultMargin.top;
-    const right = properties['plotMarginRight'] !== undefined ? Number(properties['plotMarginRight']) : defaultMargin.right;
-    const bottom = properties['plotMarginBottom'] !== undefined ? Number(properties['plotMarginBottom']) : defaultMargin.bottom;
-    const left = properties['plotMarginLeft'] !== undefined ? Number(properties['plotMarginLeft']) : defaultMargin.left;
-    
-    return { 
-        top: isNaN(top) ? defaultMargin.top : top, 
-        right: isNaN(right) ? defaultMargin.right : right, 
-        bottom: isNaN(bottom) ? defaultMargin.bottom : bottom, 
-        left: isNaN(left) ? defaultMargin.left : left 
+
+    const configuredTop = properties['plotMarginTop'] !== undefined ? Number(properties['plotMarginTop']) : defaultMargin.top;
+    const configuredRight = properties['plotMarginRight'] !== undefined ? Number(properties['plotMarginRight']) : defaultMargin.right;
+    const configuredBottom = properties['plotMarginBottom'] !== undefined ? Number(properties['plotMarginBottom']) : defaultMargin.bottom;
+    const configuredLeft = properties['plotMarginLeft'] !== undefined ? Number(properties['plotMarginLeft']) : defaultMargin.left;
+
+    const baseTop = isNaN(configuredTop) ? defaultMargin.top : configuredTop;
+    const baseRight = isNaN(configuredRight) ? defaultMargin.right : configuredRight;
+    const baseBottom = isNaN(configuredBottom) ? defaultMargin.bottom : configuredBottom;
+    const baseLeft = isNaN(configuredLeft) ? defaultMargin.left : configuredLeft;
+
+    const fontSize = parsePositiveNumber(properties['plotFontSize'], 11);
+    const labelFontSize = parsePositiveNumber(properties['labelFontSize'], fontSize);
+    const titleFontSize = parsePositiveNumber(properties['plotTitleFontSize'], 14);
+
+    const showXTicks = properties['showXMajorTicks'] !== false;
+    const showYTicks = properties['showYMajorTicks'] !== false;
+    const xLabel = typeof properties['xLabel'] === 'string' ? properties['xLabel'].trim() : '';
+    const yLabel = typeof properties['yLabel'] === 'string' ? properties['yLabel'].trim() : '';
+    const title = typeof properties['title'] === 'string' ? properties['title'].trim() : '';
+
+    let minTop = 0;
+    if (title) {
+        const titleLines = title.split('\n').length;
+        minTop = Math.ceil(titleFontSize * (1.2 * (titleLines - 1) + 1.2) + 16);
+    }
+
+    let minBottom = 0;
+    if (xLabel) {
+        const xLines = xLabel.split('\n').length;
+        const labelStart = showXTicks ? (10 + fontSize * 1.5 + 5) : 10;
+        minBottom = Math.ceil(labelStart + labelFontSize * (1.2 * (xLines - 1) + 1.25) + 6);
+    } else if (showXTicks) {
+        minBottom = Math.ceil(10 + fontSize * 1.25 + 6);
+    }
+
+    let minLeft = 0;
+    if (yLabel) {
+        const yLines = yLabel.split('\n').length;
+        const tickBlock = showYTicks ? (10 + fontSize * 1.8 + 15) : 10;
+        minLeft = Math.ceil(tickBlock + labelFontSize * (0.65 + (yLines - 1) * 0.6) + 6);
+    } else if (showYTicks) {
+        minLeft = Math.ceil(10 + fontSize * 1.8 + 6);
+    }
+
+    return {
+        top: Math.max(baseTop, minTop),
+        right: baseRight,
+        bottom: Math.max(baseBottom, minBottom),
+        left: Math.max(baseLeft, minLeft)
     };
 }
 
@@ -50,7 +93,8 @@ export function closeChartFrame(svg: string, title: string, frame: { totalW: num
     svg += `<!--OVERLAYS--></g>`;
     
     if (title) {
-        const safeFont = (fontFamily || 'sans-serif').replace(/["'&quot;]/g, '').trim();
+        const rawFont = (fontFamily && !String(fontFamily).startsWith('theme:')) ? String(fontFamily) : 'sans-serif';
+        const safeFont = rawFont.replace(/&quot;|["']/g, '').trim() || 'sans-serif';
         const safeAxisColor = (axisColor && !axisColor.startsWith('theme:')) ? axisColor : '#333333';
         const safeFontSize = (!isNaN(Number(titleFontSize)) && Number(titleFontSize) > 0) ? Number(titleFontSize) : 14;
         const titleX = frame.margin.left + frame.innerW / 2;

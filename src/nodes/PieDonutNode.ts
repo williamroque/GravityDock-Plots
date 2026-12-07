@@ -25,7 +25,7 @@ export class PieDonutNode extends RenderNode {
         { name: 'labelColumn', label: 'Label Column', type: 'string' as const, defaultValue: '' },
         { name: 'valueColumn', label: 'Value Column', type: 'string' as const, defaultValue: '' },
         { name: 'donut', label: 'Donut Chart', type: 'boolean' as const, defaultValue: false },
-        { name: 'showLabels', label: 'Show Labels', type: 'boolean' as const, defaultValue: true },
+        { name: 'showLabels', label: 'Show Data Labels', type: 'boolean' as const, defaultValue: true },
         { name: 'showPercentages', label: 'Show Percentages', type: 'boolean' as const, defaultValue: true },
         
         { name: 'plotBackgroundColor', label: 'Background', type: 'style' as const, styleType: 'color' as const, category: 'style' as const, defaultValue: 'theme:com.gravitydock.plots.plotBackgroundColor' },

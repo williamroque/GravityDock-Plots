@@ -80,7 +80,9 @@ export class QQPlotNode extends RenderNode {
                 fontFamily: properties['plotFontFamily'], fontSize: properties['plotFontSize'],
                 gridColor: properties['plotGridColor'], gridThickness: properties['plotGridThickness'], showGrid: properties['showGrid'],
                 thousandsSeparator: properties['thousandsSeparator'],
-                label: properties['xLabel']
+                label: properties['xLabel'],
+                labelFontSize: properties['labelFontSize'],
+                marginBottom: frame.margin.bottom
             });
         }
         
@@ -94,7 +96,9 @@ export class QQPlotNode extends RenderNode {
                 fontFamily: properties['plotFontFamily'], fontSize: properties['plotFontSize'],
                 gridColor: properties['plotGridColor'], gridThickness: properties['plotGridThickness'], showGrid: properties['showGrid'],
                 thousandsSeparator: properties['thousandsSeparator'],
-                label: properties['yLabel']
+                label: properties['yLabel'],
+                labelFontSize: properties['labelFontSize'],
+                marginLeft: frame.margin.left
             });
         }
         

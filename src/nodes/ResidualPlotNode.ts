@@ -73,7 +73,9 @@ export class ResidualPlotNode extends RenderNode {
             const ticks = properties['xMajorTickSpacing'] > 0 ? getTickValues(xMin, xMax, properties['xMajorTickSpacing']) : getTickValues(xMin, xMax, getAutoTickSpacing(xMin, xMax));
             svg += renderXAxis({ scale: xScale, ticks, isCategorical: false, innerW: frame.innerW, innerH: frame.innerH, axisColor: properties['plotAxisColor'], axisThickness: properties['plotAxisThickness'] || 1, fontFamily: properties['plotFontFamily'], fontSize: properties['plotFontSize'], gridColor: properties['plotGridColor'], gridThickness: properties['plotGridThickness'], showGrid: properties['showGrid'],
                 thousandsSeparator: properties['thousandsSeparator'],
-                label: properties['xLabel']
+                label: properties['xLabel'],
+                labelFontSize: properties['labelFontSize'],
+                marginBottom: frame.margin.bottom
             });
         }
         
@@ -81,7 +83,9 @@ export class ResidualPlotNode extends RenderNode {
             const ticks = properties['yMajorTickSpacing'] > 0 ? getTickValues(yMin, yMax, properties['yMajorTickSpacing']) : getTickValues(yMin, yMax, getAutoTickSpacing(yMin, yMax));
             svg += renderYAxis({ scale: yScale, ticks, isCategorical: false, innerW: frame.innerW, innerH: frame.innerH, axisColor: properties['plotAxisColor'], axisThickness: properties['plotAxisThickness'] || 1, fontFamily: properties['plotFontFamily'], fontSize: properties['plotFontSize'], gridColor: properties['plotGridColor'], gridThickness: properties['plotGridThickness'], showGrid: properties['showGrid'],
                 thousandsSeparator: properties['thousandsSeparator'],
-                label: properties['yLabel']
+                label: properties['yLabel'],
+                labelFontSize: properties['labelFontSize'],
+                marginLeft: frame.margin.left
             });
         }
         
