@@ -14,6 +14,7 @@ export class QQPlotNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'qq-plot';
     readonly displayName = 'Q-Q Plot';
+    readonly description = 'Renders a normal Q-Q scatter plot with a reference line to assess column normality.';
     readonly visible = true;
     
     readonly inputs = [

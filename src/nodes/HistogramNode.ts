@@ -12,6 +12,7 @@ export class HistogramNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'histogram';
     readonly displayName = 'Histogram';
+    readonly description = 'Renders an SVG frequency histogram of a numeric dataframe column using fixed or Sturges\' bins.';
     readonly visible = true;
     
     readonly inputs = [

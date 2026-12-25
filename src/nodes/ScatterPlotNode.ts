@@ -13,6 +13,7 @@ export class ScatterPlotNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'scatter-plot';
     readonly displayName = 'Scatter Plot';
+    readonly description = 'Renders an SVG scatter plot with optional columns mapping point size and color gradient.';
     readonly visible = true;
     
     readonly inputs = [

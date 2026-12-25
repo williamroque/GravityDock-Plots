@@ -10,6 +10,7 @@ export class HeatmapDataNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'heatmap-data';
     readonly displayName = 'Heatmap (Data)';
+    readonly description = 'Renders an SVG heatmap matrix from selected dataframe columns with optional cell values.';
     readonly visible = true;
     
     readonly inputs = [

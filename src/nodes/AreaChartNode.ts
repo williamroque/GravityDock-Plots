@@ -13,6 +13,7 @@ export class AreaChartNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'area-chart';
     readonly displayName = 'Area Chart';
+    readonly description = 'Renders an SVG area chart from one or more dataframe Y columns, optionally stacked.';
     readonly visible = true;
     
     readonly inputs = [

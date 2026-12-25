@@ -12,6 +12,7 @@ export class HeatmapExpressionNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'heatmap-expression';
     readonly displayName = 'Heatmap (Expression)';
+    readonly description = 'Renders an SVG heatmap evaluating z = f(x, y) across a configurable 2D grid.';
     readonly visible = true;
     
     readonly inputs = [

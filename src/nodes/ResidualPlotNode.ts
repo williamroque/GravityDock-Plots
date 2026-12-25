@@ -12,6 +12,7 @@ export class ResidualPlotNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'residual-plot';
     readonly displayName = 'Residual Plot';
+    readonly description = 'Renders residuals versus fitted values around a horizontal zero line.';
     readonly visible = true;
     
     readonly inputs = [

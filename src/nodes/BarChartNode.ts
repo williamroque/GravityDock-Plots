@@ -13,6 +13,7 @@ export class BarChartNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'bar-chart';
     readonly displayName = 'Bar Chart';
+    readonly description = 'Renders a grouped or stacked SVG bar chart from a dataframe with optional grouping and error bars.';
     readonly visible = true;
     
     readonly inputs = [

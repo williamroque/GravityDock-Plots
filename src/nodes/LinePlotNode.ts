@@ -13,6 +13,7 @@ export class LinePlotNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'line-plot';
     readonly displayName = 'Line Plot';
+    readonly description = 'Renders an SVG line plot of one or more dataframe Y columns against a shared X column.';
     readonly visible = true;
     
     readonly inputs = [

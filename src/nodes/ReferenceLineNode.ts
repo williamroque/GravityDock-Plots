@@ -9,6 +9,7 @@ export class ReferenceLineNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'reference-line';
     readonly displayName = 'Reference Line';
+    readonly description = 'Renders a horizontal or vertical reference line for standalone display or plot overlays.';
     readonly visible = true;
     
     readonly inputs = [];

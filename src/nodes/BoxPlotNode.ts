@@ -13,6 +13,7 @@ export class BoxPlotNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'box-plot';
     readonly displayName = 'Box Plot';
+    readonly description = 'Renders SVG box-and-whisker plots comparing quartiles and optional outliers across dataframe columns.';
     readonly visible = true;
     
     readonly inputs = [

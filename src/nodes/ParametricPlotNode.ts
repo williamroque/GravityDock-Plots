@@ -13,6 +13,7 @@ export class ParametricPlotNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'parametric-plot';
     readonly displayName = 'Parametric Plot';
+    readonly description = 'Renders an SVG parametric curve from x(t) and y(t) expressions over a parameter interval.';
     readonly visible = true;
     
     readonly inputs = [

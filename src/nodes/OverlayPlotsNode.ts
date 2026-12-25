@@ -7,6 +7,7 @@ export class OverlayPlotsNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'overlay-plots';
     readonly displayName = 'Overlay Plots';
+    readonly description = 'Overlays one or more plot renders onto a main plot using the main plot\'s axes and frame.';
     readonly visible = true;
     
     readonly inputs = [

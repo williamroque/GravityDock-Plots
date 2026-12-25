@@ -10,6 +10,7 @@ export class PieDonutNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'pie-donut';
     readonly displayName = 'Pie/Donut Chart';
+    readonly description = 'Renders an SVG pie or donut chart from label and value columns with optional percentages.';
     readonly visible = true;
     
     readonly inputs = [
@@ -112,6 +113,7 @@ export class PieDonutNode extends RenderNode {
         
         svg = closeChartFrame(svg, properties['title'], frame, properties['plotLabelColor'], properties['plotFontFamily'], properties['plotTitleFontSize']);
         
+        const renderData: any = { type: 'core:svg', content: svg };
         const _stateId = Math.random().toString(36).substring(7);
         plotStateCache.set(_stateId, {
             frame,

@@ -13,6 +13,7 @@ export class ExpressionPlotNode extends RenderNode {
     readonly category = PlotCategory;
     readonly typeId = 'expression-plot';
     readonly displayName = 'Expression Plot';
+    readonly description = 'Renders an SVG curve of a symbolic math expression y = f(x) over a specified X range.';
     readonly visible = true;
     
     readonly inputs = [
