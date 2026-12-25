@@ -4,5 +4,8 @@
   "version": "1.0.1",
   "description": "Charts and plots: line, scatter, bar, histogram, box plot, area, pie/donut, heatmap, expression, and parametric plotting.",
   "main": "dist/index.js",
-  "permissions": []
+  "permissions": [],
+  "author": "Gravity Dock",
+  "license": "MIT",
+  "minAppVersion": "1.1.0"
 }
